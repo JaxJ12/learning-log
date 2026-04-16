@@ -1,0 +1,18 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<h2>{{ topic }}</h2>
+<a href="{% url 'MainApp:new_entry' topic.id %}" class="btn btn-primary mb-3">Add a New Entry</a>
+{% for entry in entries %}
+  <div class="card mb-3">
+    <div class="card-header text-muted">
+      {{ entry.date_added|date:'M d, Y H:i' }} &mdash;
+      <a href="{% url 'MainApp:edit_entry' entry.id %}">Edit Entry</a>
+    </div>
+    <div class="card-body">
+      {{ entry.text|linebreaks }}
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">No entries have been added yet.</p>
+{% endfor %}
+{% endblock content %}

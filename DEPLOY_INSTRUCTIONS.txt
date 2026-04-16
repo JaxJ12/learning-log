@@ -1,0 +1,64 @@
+DEPLOYMENT INSTRUCTIONS
+========================
+Follow these steps IN ORDER to get your live Render.com URL for submission.
+
+STEP 1 - Run git_setup.bat
+---------------------------
+Double-click git_setup.bat in this folder.
+It will initialize the git repo and make the first commit.
+
+STEP 2 - Create a GitHub Repo
+-------------------------------
+1. Go to https://github.com and sign in (or create a free account)
+2. Click the + button (top right) -> "New repository"
+3. Repository name: learning-log
+4. Set to PUBLIC
+5. IMPORTANT: Do NOT check "Add a README file" - leave everything unchecked
+6. Click "Create repository"
+7. Copy the URL shown (e.g. https://github.com/YourName/learning-log.git)
+
+STEP 3 - Run push_to_github.bat
+---------------------------------
+Double-click push_to_github.bat and paste the GitHub URL when prompted.
+A browser window may open asking you to sign into GitHub - do that.
+
+STEP 4 - Create a Render Account
+----------------------------------
+1. Go to https://render.com
+2. Sign up for a free account (use "Sign up with GitHub" - easiest)
+
+STEP 5 - Deploy on Render
+---------------------------
+1. Click "New +" -> "Web Service"
+2. Connect your GitHub account if prompted
+3. Select your "learning-log" repository
+4. Configure these settings:
+   - Name: learning-log (or anything you like)
+   - Environment: Python 3
+   - Build Command: pip install -r requirements.txt
+   - Start Command: bash start.sh
+5. Click "Create Web Service"
+6. Wait for the build (~2-3 minutes)
+
+STEP 6 - Add Environment Variable (Python version)
+----------------------------------------------------
+In your Render service dashboard:
+1. Go to "Environment" tab
+2. Add variable: PYTHON_VERSION = 3.11.0
+3. Save - this triggers a redeploy
+
+STEP 7 - Get Your Live URL
+----------------------------
+Once deployed successfully, your URL will look like:
+   https://learning-log-xxxxx.onrender.com
+
+This is the URL you submit for your assignment\!
+
+NOTE: If you get a "DisallowedHost" error after deploying, the
+ALLOWED_HOSTS in settings.py already includes '.onrender.com' so
+it should work automatically. If not, add your exact URL to
+ALLOWED_HOSTS, commit, and push again.
+
+SUBMITTING
+-----------
+Submit your live Render.com URL (e.g. https://learning-log-xxxxx.onrender.com)

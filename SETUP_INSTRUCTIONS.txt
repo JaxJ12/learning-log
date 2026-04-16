@@ -1,0 +1,40 @@
+HOW TO RUN YOUR DJANGO LEARNING LOG PROJECT
+===========================================
+
+FIRST TIME SETUP:
+1. Open this "Django Project" folder in VS Code
+2. Open a terminal: Terminal > New Terminal
+3. Create virtual environment:
+      py -m venv django_venv
+4. Activate it:
+      django_venv\Scripts\activate
+5. Install dependencies:
+      pip install django django-bootstrap4 gunicorn
+6. Apply database migrations:
+      py manage.py migrate
+7. Create your admin superuser:
+      py manage.py createsuperuser
+      (Username: admin_LL  |  remember your password\!)
+8. Run the server:
+      py manage.py runserver
+9. Open http://127.0.0.1:8000/ in your browser
+
+ADDING SAMPLE DATA (Admin Site):
+- Go to http://127.0.0.1:8000/admin/
+- Log in with your superuser credentials
+- Add Topics: Chess, Rock Climbing
+- Add Entries for each topic
+
+EVERY TIME AFTER SETUP:
+1. django_venv\Scripts\activate
+2. py manage.py runserver
+
+DEPLOYING TO RENDER (Part VIII):
+1. Push project to GitHub (exclude django_venv and db.sqlite3 via .gitignore)
+2. Create account at render.com
+3. New > Web Service > connect your GitHub repo
+4. Build Command: pip install -r requirements.txt
+5. Start Command: ./start.sh
+6. Add env var: PYTHON_VERSION = 3.11.0
+7. After deploy, copy your Render URL into ALLOWED_HOSTS in settings.py
+8. Commit, push, redeploy

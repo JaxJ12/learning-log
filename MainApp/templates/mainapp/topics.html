@@ -1,0 +1,14 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<h2>Topics</h2>
+<ul class="list-group mb-3">
+  {% for topic in topics %}
+    <li class="list-group-item">
+      <a href="{% url 'MainApp:topic' topic.id %}">{{ topic }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No topics have been added yet.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'MainApp:new_topic' %}" class="btn btn-primary">Add a New Topic</a>
+{% endblock content %}

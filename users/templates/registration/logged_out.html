@@ -1,0 +1,9 @@
+{% extends 'mainapp/base.html' %}
+{% block content %}
+<div class="jumbotron text-center mt-5">
+  <h2>You Have Been Logged Out</h2>
+  <p class="lead">Thanks for visiting Learning Log!</p>
+  <a href="{% url 'users:login' %}" class="btn btn-primary">Log Back In</a>
+  <a href="{% url 'users:register' %}" class="btn btn-secondary ml-2">Register</a>
+</div>
+{% endblock content %}
